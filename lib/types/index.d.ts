@@ -17,7 +17,7 @@
  *   - id: security-audit
  *     name: '@deepseek-ai/dsh-security-audit'
  */
-import type { Context } from 'cordis';
+import type { Context } from '@deepseek-ai/cordis';
 export declare const name = "@deepseek-ai/dsh-security-audit";
 export declare const inject: string[];
 export interface SecurityAuditConfig {

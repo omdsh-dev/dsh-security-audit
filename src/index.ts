@@ -18,7 +18,7 @@
  *     name: '@deepseek-ai/dsh-security-audit'
  */
 
-import type { Context } from 'cordis'
+import type { Context } from '@deepseek-ai/cordis'
 import { defineTool, type JsonValue } from '@deepseek-ai/dsh-tools'
 import { runAction } from './runner.ts'
 import type { AuditParams } from './types.ts'
