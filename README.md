@@ -1,5 +1,7 @@
 # dsh-security-audit
 
+[English](README.en.md)
+
 DSH 本机安全审计插件 —— 防御性、只读的安全审计：配置、凭据存储元数据、已安装插件来源、关键路径权限、会话文件结构与网络暴露面。输出脱敏、可复现、可定位的风险报告。
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
