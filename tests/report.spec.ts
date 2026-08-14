@@ -4,7 +4,7 @@
  * 输出预算、canonical JSON、root containment。
  */
 
-import { afterAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { homedir } from 'node:os'
 import * as path from 'node:path'
 import {
@@ -19,7 +19,7 @@ import {
 import { LIMITS } from '../src/limits.ts'
 import { Redactor } from '../src/redact.ts'
 import type { AuditContext, CheckResult, Finding } from '../src/types.ts'
-import { cleanupTmp, findingCodes, runOnRisky, runOnSafe, tmpHome } from './helpers.ts'
+import { cleanupTmp, findingCodes, runOnRisky, runOnSafe, seedFixtureNodeModules, tmpHome } from './helpers.ts'
 
 function fakeCtx(overrides: Partial<AuditContext> = {}): AuditContext {
   return {
@@ -104,6 +104,10 @@ describe('report: verdict computation (pure)', () => {
 })
 
 describe('report: end-to-end on fixtures', () => {
+  let cleanupStubs: (() => Promise<void>) | undefined
+  beforeAll(async () => { cleanupStubs = await seedFixtureNodeModules() })
+  afterAll(async () => { await cleanupStubs?.() })
+
   it('rules action returns the rule catalog without file access', async () => {
     const out = await runAction({ action: 'rules' })
     if (!('action' in out) || out.action !== 'rules') throw new Error('expected rules output')

@@ -58,6 +58,32 @@ export function checksByCode(report: AuditReport, code: string): AuditReport['ch
 // zstd 帧构造（与 src/sessions/zstd-scan.ts 解析逻辑保持一致）
 // ---------------------------------------------------------------------------
 
+/**
+ * Seed the safe/risky fixture node_modules stubs so plugin resolution tests
+ * are hermetic on a clean checkout. node_modules/ is gitignored, so the stubs
+ * must be created at test time rather than committed.
+ */
+export async function seedFixtureNodeModules(): Promise<() => Promise<void>> {
+  const stubPkg = {
+    name: '@deepseek-ai/dsh-tool-regex',
+    version: '0.0.1',
+    type: 'module',
+    main: 'index.js',
+  }
+  const stubIndex = 'export const name = "@deepseek-ai/dsh-tool-regex"; export const inject = ["tools"]; export function apply() {}\n'
+  const created: string[] = []
+  for (const home of [safeHome]) {
+    const dir = path.join(home, 'node_modules', '@deepseek-ai', 'dsh-tool-regex')
+    await fs.mkdir(dir, { recursive: true })
+    await fs.writeFile(path.join(dir, 'package.json'), JSON.stringify(stubPkg, null, 2) + '\n')
+    await fs.writeFile(path.join(dir, 'index.js'), stubIndex)
+    created.push(dir)
+  }
+  return async () => {
+    await Promise.all(created.map(p => fs.rm(p, { recursive: true, force: true }).catch(() => undefined)))
+  }
+}
+
 /** 合法帧：FCS=10，单 raw block size 0。 */
 export function safeFrame(): Buffer {
   return Buffer.from([0x28, 0xb5, 0x2f, 0xfd, 0x20, 0x0a, 0x01, 0x00, 0x00])

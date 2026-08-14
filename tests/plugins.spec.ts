@@ -3,14 +3,14 @@
  * 关键断言：能力 finding 是"能力提示"而非恶意结论；skipped/error 不计 pass。
  */
 
-import { afterAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import * as path from 'node:path'
 import { parsePatchRows } from '../src/plugins/patch.ts'
 import { classifySource, installScripts } from '../src/plugins/package.ts'
 import { scanSecrets } from '../src/redact.ts'
 import type { AuditContext } from '../src/types.ts'
 import { Redactor } from '../src/redact.ts'
-import { cleanupTmp, findingCodes, pluginsFixture, runOnRisky, runOnSafe, tmpHome } from './helpers.ts'
+import { cleanupTmp, findingCodes, pluginsFixture, runOnRisky, runOnSafe, seedFixtureNodeModules, tmpHome } from './helpers.ts'
 
 function makeCtx(root: string, overrides: Partial<AuditContext> = {}): AuditContext {
   return {
@@ -83,6 +83,10 @@ describe('plugins: source classification', () => {
 })
 
 describe('plugins: scanPlugins on fixtures', () => {
+  let cleanupStubs: (() => Promise<void>) | undefined
+  beforeAll(async () => { cleanupStubs = await seedFixtureNodeModules() })
+  afterAll(async () => { await cleanupStubs?.() })
+
   it('safe fixture: declared plugin resolves; no plugin findings', async () => {
     const report = await runOnSafe({ action: 'scan_plugins' })
     if (!('findings' in report)) throw new Error('expected report')
