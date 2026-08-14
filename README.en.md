@@ -6,6 +6,8 @@ DSH local security audit plugin — defensive, read-only security auditing: conf
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+Repository: [https://github.com/omdsh-dev/dsh-security-audit](https://github.com/omdsh-dev/dsh-security-audit) (public)
+
 ## Motivation
 
 The local DSH environment holds API keys, tokens, session content, and the plugin loading boundary; misconfigurations (services listening on the public network, overly permissive credential file permissions, untrusted plugin sources, abnormal session file structures) create real risk. Existing tools do not have this perspective:
@@ -81,30 +83,38 @@ node <monorepo>/node_modules/typescript/bin/tsc -p tsconfig.json
 node <monorepo>/node_modules/vitest/vitest.mjs run tests
 ```
 
-## npm rc.1 Compatibility (verified)
+## npm 0.1.0-rc.6 Compatibility (verified)
 
-This plugin has been migrated to the npm rc.1 dependency line, and full end-to-end verification was completed in an isolated consumer of `@deepseek-ai/dsh@0.0.1-rc.1`:
+This plugin has been migrated to the npm 0.1.0-rc.6 dependency line, and full end-to-end verification was completed in an isolated consumer of `@deepseek-ai/dsh@0.1.0-rc.6`:
 
-- **Types/runtime**: `@deepseek-ai/cordis@^4.0.1-rc.1` + `@deepseek-ai/dsh-tools@^0.0.1-rc.1` + `@deepseek-ai/dsh-invariants@^0.0.1-rc.1` (peer); no longer depends on unscoped `cordis`
+- **Types/runtime**: `@deepseek-ai/cordis@^4.0.1` + `@deepseek-ai/dsh-tools@>=0.0.1-rc.1 <0.2.0` + `@deepseek-ai/dsh-invariants@>=0.0.1-rc.1 <0.2.0` (peer); no longer depends on unscoped `cordis`
 - **Standalone build**: `npm install` (devDependencies self-contain typescript/vitest/@types/node) → `npm run typecheck` → `npm test` → `npm run build` → `npm pack`
-- **Consumption verification**: tarball loaded into an rc.1 consumer → the plugin's row appears in `dsh --profile compat --dump-config` → real tool registration and execution passed
-- **Startup method**: `npx -p @deepseek-ai/dsh@0.0.1-rc.1 dsh web` (lib production mode; do not `install -g` globally)
+- **Consumption verification**: tarball loaded into an rc.6 consumer → the plugin's row appears in `dsh --profile compat --dump-config` → real tool registration and execution passed
+- **Startup method**: `npx -p @deepseek-ai/dsh@0.1.0-rc.6 dsh web` (lib production mode; do not `install -g` globally)
 
 
 ## Installation
 
-### Profile Bundle (Recommended)
+Under DSH 0.1.0-rc.6 (npm), plugins are installed via `dsh plugin --profile <profile> add <source>`; source is a GitHub repository or an npm pack tarball.
 
-Install this plugin into a profile as a standalone bundle (0806+):
+### Install from GitHub (Recommended)
 
 ```sh
 # 交互式（web）profile
-dsh plugin --profile web add "C:/path/to/dsh-security-audit"
+dsh plugin --profile web add github:omdsh-dev/dsh-security-audit
 # 一次性任务（headless）profile —— dsh run 默认使用 headless
-dsh plugin --profile headless add "C:/path/to/dsh-security-audit"
+dsh plugin --profile headless add github:omdsh-dev/dsh-security-audit
 ```
 
-The bundled `dsh.bundle.patch` automatically adds the plugin to the profile's layer stack after installation (row id: `security-audit`). The plugin's missing peer dependencies (`cordis`, `@deepseek-ai/dsh-tools`) are provided by the profile's healed `profiles/node_modules` fallback installation.
+### Install from npm pack tarball
+
+The `npm pack` artifact can be installed directly as source:
+
+```sh
+dsh plugin --profile web add dsh-security-audit-*.tgz
+```
+
+The bundled `dsh.bundle.patch` automatically adds the plugin to the profile's layer stack after installation (row id: `security-audit`). The plugin's missing peer dependencies (`@deepseek-ai/cordis`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/dsh-invariants`) are provided by the profile's healed `profiles/node_modules` fallback installation.
 
 > ⚠️ web and headless are **different profiles**: installing into web does not automatically cover headless; `dsh run` uses the headless profile by default. Use forward slashes for Windows paths (`C:/...`).
 
@@ -120,9 +130,13 @@ dsh --profile web --dump-config | grep security-audit
 dsh run "运行 security_audit 的 report 动作，检查本机 DSH 环境安全风险"
 ```
 
-### Manual Installation and Legacy Compatibility
+### Legacy Scenario: monorepo / Local-Path Installation
 
-Only for legacy snapshots that do not support Profile Bundle, or plugin development/debugging environments (local junction/symlink, manually editing the profile layer).
+The monorepo approach is now a legacy scenario (local junction/symlink, manually editing the profile layer, legacy snapshots without GitHub/tarball source support):
+
+```sh
+dsh plugin --profile web add "C:/path/to/dsh-security-audit"
+```
 
 ## License
 
