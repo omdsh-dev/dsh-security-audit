@@ -83,19 +83,19 @@ node <monorepo>/node_modules/typescript/bin/tsc -p tsconfig.json
 node <monorepo>/node_modules/vitest/vitest.mjs run tests
 ```
 
-## npm 0.1.0-rc.8 Compatibility (verified)
+## DSH 0.1.2-alpha.1 Compatibility (verified)
 
-This plugin has been migrated to the npm 0.1.0-rc.8 dependency line, and full end-to-end verification was completed in an isolated consumer of `@deepseek-ai/dsh@0.1.0-rc.8`:
+This plugin has been migrated to the DSH 0.1.2-alpha.1 harness, and full end-to-end verification was completed in an isolated consumer of `local harness 0.1.2-alpha.1`:
 
 - **Types/runtime**: `@deepseek-ai/cordis@^4.0.1` + `@deepseek-ai/dsh-tools@>=0.0.1-rc.1 <0.2.0` + `@deepseek-ai/dsh-invariants@>=0.0.1-rc.1 <0.2.0` (peer); no longer depends on unscoped `cordis`
 - **Standalone build**: `npm install` (devDependencies self-contain typescript/vitest/@types/node) → `npm run typecheck` → `npm test` → `npm run build` → `npm pack`
 - **Consumption verification**: tarball loaded into an rc.8 consumer → the plugin's row appears in `dsh --profile compat --dump-config` → real tool registration and execution passed
-- **Startup method**: `npx -p @deepseek-ai/dsh@0.1.0-rc.8 dsh web` (lib production mode; do not `install -g` globally)
+- **Startup method**: `npx -p @deepseek-ai/dsh@next dsh web` (lib production mode; do not `install -g` globally)
 
 
 ## Installation
 
-Under DSH 0.1.0-rc.8 (npm), plugins are installed via `dsh plugin --profile <profile> add <source>`; source is a GitHub repository or an npm pack tarball.
+Under DSH 0.1.2-alpha.1, plugins are installed via `dsh plugin --profile <profile> add <source>`; source is a GitHub repository or an npm pack tarball.
 
 ### Install from GitHub (Recommended)
 
