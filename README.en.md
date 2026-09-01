@@ -83,9 +83,9 @@ node <monorepo>/node_modules/typescript/bin/tsc -p tsconfig.json
 node <monorepo>/node_modules/vitest/vitest.mjs run tests
 ```
 
-## DSH 0.1.2-alpha.2 Compatibility (verified)
+## DSH 0.1.2-alpha.3 Compatibility (verified)
 
-This plugin has been migrated to the DSH 0.1.2-alpha.2 harness, and full end-to-end verification was completed in an isolated consumer of `local harness 0.1.2-alpha.2`:
+This plugin has been migrated to the DSH 0.1.2-alpha.3 harness, and full end-to-end verification was completed in an isolated consumer of `local harness 0.1.2-alpha.3`:
 
 - **Types/runtime**: `@deepseek-ai/cordis@^4.0.1` + `@deepseek-ai/dsh-tools@>=0.0.1-rc.1 <0.2.0` + `@deepseek-ai/dsh-invariants@>=0.0.1-rc.1 <0.2.0` (peer); no longer depends on unscoped `cordis`
 - **Standalone build**: `npm install` (devDependencies self-contain typescript/vitest/@types/node) → `npm run typecheck` → `npm test` → `npm run build` → `npm pack`
@@ -95,7 +95,7 @@ This plugin has been migrated to the DSH 0.1.2-alpha.2 harness, and full end-to-
 
 ## Installation
 
-Under DSH 0.1.2-alpha.2, plugins are installed via `dsh plugin --profile <profile> add <source>`; source is a GitHub repository or an npm pack tarball.
+Under DSH 0.1.2-alpha.3, plugins are installed via `dsh plugin --profile <profile> add <source>`; source is a GitHub repository or an npm pack tarball.
 
 ### Install from GitHub (Recommended)
 
